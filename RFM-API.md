@@ -2,22 +2,23 @@
 
 这是一个自 v1.1.6 起增加的，面向开发者的 API 。
 
+API 包位于 snw.rfm.api 。
+
 开发者可以使用 API 提供的 ItemEventListener 和 events 包内的事件对游戏做出干涉。
 
 RFM API 并不独立于此插件，并且暂时没有 Maven 或 Gradle 的开发配置方法，因此想要依赖此API开发，需要导入插件本体进行开发。
 
 ## ItemEventListener
 
-这是一个接口。在 snw.rfm.api 包下。
-
-此方法在一个开发者定义的道具被使用时调用。
-如果希望操作后物品被消耗，请返回 true ，反之返回 false 。
+这是一个接口。
 
 这个接口有一个需要实现的方法，它的签名如下:
 
     boolean onPlayerUseRequiredItem(Player player);
 
 其中，player 参数是物品的使用者。
+
+此方法在一个开发者定义的道具被使用时调用。
 
 返回值表示你的实现是否希望物品被消耗。
 * 注意: 插件内部处理了所有匹配的 ItemEventListener 的调用后，只要有方法返回 true ，会也只会让物品减少 1 个。
@@ -46,6 +47,13 @@ RFM API 并不独立于此插件，并且暂时没有 Maven 或 Gradle 的开发
 它有 1 个重载方法:
 
 #### registerItem(String name, ItemStack item, ItemEventListener listener)
+
+
+其中:
+
+    name 表示 道具的内部名称
+    item 表示 道具物品实例
+    listener 表示 监听器实例
 
 可以视为 这个方法的原始版 + registerItemEvent 方法 。内部实现也是这样做的。
 
