@@ -53,3 +53,5 @@ RFM API 并不独立于此插件，并且暂时没有 Maven 或 Gradle 的开发
     item 表示 (可能)被监听的物品
 
 返回值是一个可存放 ItemEventListener 的实例 的 List 实例。
+
+注意，此方法一定不会返回 null ，但列表有没有 ItemEventListener 的实例就要用 isEmpty() 方法判断了。
