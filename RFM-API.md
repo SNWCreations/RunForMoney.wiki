@@ -22,7 +22,7 @@ RFM API 并不独立于此插件，并且暂时没有 Maven 或 Gradle 的开发
 返回值表示你的实现是否希望物品被消耗。
 * 注意: 插件内部处理了所有匹配的 ItemEventListener 的调用后，只要有方法返回 true ，会也只会让物品减少 1 个。
 
-你可以用 snw.rfm.ItemRegistry.register(ItemStack, ItemEventListener) 方法注册这个接口的实现。
+你可以用 snw.rfm.ItemRegistry.registerItemEvent(ItemStack, ItemEventListener) 方法注册这个接口的实现。
 
 ## ItemRegistry
 
