@@ -10,7 +10,7 @@ RFM API 并不独立于此插件，并且暂时没有 Maven 或 Gradle 的开发
 
 这是一个接口。在 snw.rfm.api 包下。
 
-此方法在一个开发者定义的物品被使用时调用。
+此方法在一个开发者定义的道具被使用时调用。
 如果希望操作后物品被消耗，请返回 true ，反之返回 false 。
 
 这个接口有一个需要实现的方法，它的签名如下:
@@ -26,11 +26,32 @@ RFM API 并不独立于此插件，并且暂时没有 Maven 或 Gradle 的开发
 
 ## ItemRegistry
 
-这是一个类。用于存放对特定物品的监听器。
+这是一个类。用于存放对特定道具的监听器。
 
-### register(ItemStack item, ItemEventListener listener)
+以下方法除非特殊说明，所有参数传入时均不可为 null 。
 
-此方法用于注册一个对特定物品的监听器。
+### registerItem(String name, ItemStack item)
+
+此方法用于注册一个道具。
+
+完整签名是:
+
+    public static void registerItem(String name, ItemStack item)
+
+其中:
+
+    name 表示 道具的内部名称
+    item 表示 道具物品实例
+
+它有 1 个重载方法:
+
+#### registerItem(String name, ItemStack item, ItemEventListener listener)
+
+可以视为 这个方法的原始版 + registerItemEvent 方法 。内部实现也是这样做的。
+
+### registerItemEvent(ItemStack item, ItemEventListener listener)
+
+此方法用于注册一个对特定道具的监听器。
 
 完整签名是:
 
@@ -38,10 +59,12 @@ RFM API 并不独立于此插件，并且暂时没有 Maven 或 Gradle 的开发
 
 其中:
 
-    item 表示 将被监听的物品
+    item 表示 将被监听的道具
     listener 表示 监听器实例
 
-### getByItem(ItemStack item)
+### getProcessorByItem(ItemStack item)
+
+曾用名: getByItem (v1.1.7 及以前)
 
 此方法用于获取所有针对 item 物品的监听器实例。
 
@@ -51,8 +74,42 @@ RFM API 并不独立于此插件，并且暂时没有 Maven 或 Gradle 的开发
 
 其中:
 
-    item 表示 (可能)被监听的物品
+    item 表示 (可能)被监听的道具
 
 返回值是一个可存放 ItemEventListener 的实例 的 List 实例。
 
 注意，此方法一定不会返回 null ，但列表有没有 ItemEventListener 的实例就要用 isEmpty() 方法判断了。
+
+### getProcessorByName(String name)
+
+此方法可以只用道具内部名称获取道具的所有监听器实例。
+
+完整签名是:
+
+    public static List<ItemEventListener> getProcessorByName(String name)
+
+其中:
+
+    name 表示 道具的内部名称
+
+效果同 getProcessorByItem 方法。
+
+### getRegisteredItemNames()
+
+此方法可以获取所有已注册的道具的内部名称。
+
+完整签名是:
+
+    public static Set<String> getRegisteredItemNames()
+
+### getRegisteredItemByName(String name)
+
+完整签名是:
+
+    public static ItemStack getRegisteredItemByName(String name)
+
+其中:
+
+    name 表示 目标物品的内部名称
+
+注意: 返回值可能为 null 。还请在使用的时候判断一下。
