@@ -104,6 +104,8 @@ RFM API 并不独立于此插件，并且暂时没有 Maven 或 Gradle 的开发
 
 ### getRegisteredItemByName(String name)
 
+此方法可以用道具的内部名称获取到道具的物品实例。
+
 完整签名是:
 
     public static ItemStack getRegisteredItemByName(String name)
